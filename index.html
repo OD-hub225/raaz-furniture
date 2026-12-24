@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">راز لتفصيل الكنب والمجالس في الرياض | ارسم مجلسك</title>
+  <meta name="description" content="تفصيل كنب ومجالس وستائر وطاولات حسب الطلب في الرياض. أدخل مقاس غرفتك وشاهد مخطط المجلس ثم اطلب عرض السعر." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ECEDE9">
+  <link rel="canonical" href="https://od-hub225.github.io/raaz-furniture/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="راز لتفصيل الكنب والمجالس في الرياض | ارسم مجلسك" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="تفصيل كنب ومجالس وستائر وطاولات حسب الطلب في الرياض. أدخل مقاس غرفتك وشاهد مخطط المجلس ثم اطلب عرض السعر." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/raaz-furniture/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;700&family=Alexandria:wght@300;400;500;600&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","url":"https://od-hub225.github.io/raaz-furniture/","image":"https://od-hub225.github.io/raaz-furniture/assets/img/og.jpg","@type":"FurnitureStore","name":"Raaz Furniture","alternateName":"تفصيل اكناب - كنبات الرياض","telephone":"+966559209664","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"sameAs":["https://www.instagram.com/raaz_furniture/"]}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+
+    /* ---------- DESIGN: a measured floor plan. Plaster walls, walnut frames and the blue-green upholstery from their own rooms ---------- */
+    :root { --paper: #ECEDE9; --card: #F9FAF7; --ink: #23272A; --muted: #575D5E; --line: #CBCEC7; --act: #2A4C5A; --act-d: #1D3843; --on-act: #F6F8F5; --soft: #8F958F; --wood: #54392B; --tint: #DEE1DB; --error: #A3301F; --note: #23272A;
+      --scrim: rgba(35,39,42,.55); --r-sm: 0px; --r-lg: 0px; --r-pill: 0px; --gut: 22px; --gap: 96px; --dw: 600; --disp: 'Red Hat Display', sans-serif; --text: 'Red Hat Text', sans-serif; --text-en: 'Red Hat Text', sans-serif; --disp-ar: 'Alexandria', sans-serif; --text-ar: 'Alexandria', sans-serif; }
+    html[lang="ar"] { --disp: var(--disp-ar); --text: var(--text-ar); } html[lang="ar"] [lang="en"] { font-family: var(--text-en); }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16.5px; line-height: 1.85; }
+    h1, h2, h3 { font-family: var(--disp); font-weight: var(--dw, 400); }
+    .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 24px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 58ch; margin-block-start: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 28px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 700; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); color: inherit; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--lk, var(--act)); font-weight: 700; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .btn-ghost:hover { border-color: currentColor; } .link:hover { text-decoration-thickness: 2px; } }
+    .site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+    .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+    .logo { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+    .tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--soft); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; background: var(--paper); padding: 11px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-weight: var(--dw, 400); font-size: 28px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu > .btn { margin-block-start: 22px; } .menu > .link { font-size: 17px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .ask { display: grid; gap: 22px; } .rows a, .rows p { display: grid; gap: 0 20px; padding-block: 14px; border-block-end: 1px solid var(--line); text-decoration: none; } .rows span { color: var(--muted); font-size: 14.5px; } .rows b { font-weight: 700; } .rows a b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .bk { color: var(--ink); } .bk-field input, .bk-field textarea { color: var(--ink); }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: var(--note, #1d1a17); backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+    @media (min-width: 900px) { .bar { min-height: 84px; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; } .ask { grid-template-columns: 1fr 1.2fr; gap: 80px; } .rows a, .rows p { grid-template-columns: 170px 1fr; } .foot { padding-block-end: 90px; } }
+    html[lang="ar"] body { font-weight: 300; font-size: 16px; } html[lang="ar"] :is(b, .btn, .link, .bk-q) { font-weight: 500; }
+    h1 { font-size: clamp(2.35rem, 4.2vw + 1rem, 4.6rem); line-height: 1.06; letter-spacing: -.025em; } html[lang="ar"] h1 { font-weight: 500; line-height: 1.38; font-size: clamp(2.05rem, 3.6vw + .8rem, 3.8rem); }
+    h2 { font-size: clamp(1.8rem, 1.7vw + 1.2rem, 2.8rem); line-height: 1.15; letter-spacing: -.02em; } html[lang="ar"] h2 { font-weight: 500; line-height: 1.45; font-size: clamp(1.6rem, 1.5vw + 1.1rem, 2.4rem); } .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .logo { font: 700 25px/1 'Red Hat Display', sans-serif; } html[lang="ar"] .logo { font: 600 29px/1.6 'Alexandria', sans-serif; min-width: 44px; }
+    .btn { font-weight: 700; } .hero { padding-block-start: 14px; } .hero p { color: var(--muted); max-width: 48ch; margin-block-start: 14px; }
+    /* Dimension line, as on a drawing: the photo is "measured" */
+    .shot { position: relative; margin-block-start: 34px; padding-block-end: 44px; } .shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 80%; }
+    .dim { position: absolute; inset-inline: 0; inset-block-end: 6px; display: flex; align-items: center; gap: 12px; color: var(--wood); font-size: 14.5px; font-weight: 600; } html[lang="ar"] .dim { font-weight: 500; } .dim::before, .dim::after { content: ""; flex: 1; height: 13px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1px no-repeat; } .dim::before { border-inline-start: 1px solid; } .dim::after { border-inline-end: 1px solid; }
+    .shot.two { display: none; }
+    .draw { display: grid; gap: 30px; margin-block-start: 26px; } .ctl { display: grid; gap: 24px; align-content: start; }
+    .size label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 500; } .size output { font: 600 23px/1.3 var(--disp); font-variant-numeric: tabular-nums; } html[lang="ar"] .size output { font-weight: 500; }
+    .range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; } .range::-webkit-slider-runnable-track { height: 13px; background: linear-gradient(var(--wood), var(--wood)) 50% 50% / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--soft) 0 1px, transparent 1px calc((100% - 1px) / 18)); } .range::-moz-range-track { height: 1px; background: var(--wood); }
+    .range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 32px; margin-block-start: -9.5px; background: var(--wood); border: 0; } .range::-moz-range-thumb { width: 18px; height: 32px; border-radius: 0; background: var(--wood); border: 0; }
+    .set { border: 0; margin: 0; padding: 0; min-width: 0; } .set legend { padding: 0; font-weight: 500; margin-block-end: 8px; } .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chip { min-height: 46px; padding: 8px 16px; border: 1px solid var(--soft); background: none; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; gap: 9px; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); } .chip[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); } .chip i { width: 20px; height: 20px; border: 1px solid rgba(35,39,42,.35); } .chip[aria-pressed="true"] i { border-color: #fff; }
+    .sheet { background: var(--card); border: 1px solid var(--line); padding: 14px 14px 20px; } .sheet svg { width: 100%; height: auto; } .sheet svg text { font-family: var(--text); font-size: 13px; fill: var(--wood); font-weight: 500; }
+    .sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 10px 0 16px; padding: 0 6px; } .sheet dt { color: var(--muted); font-size: 14.5px; } .sheet dd { margin: 0; font: 600 21px/1.4 var(--disp); } html[lang="ar"] .sheet dd { font-weight: 500; } .sheet .btn { width: 100%; } .sheet .hint { font-size: 14px; margin-block-start: 10px; }
+    @media (prefers-reduced-motion: no-preference) { .sheet .seat { animation: lay 320ms var(--ease-out) backwards; } @keyframes lay { from { opacity: 0; } } }
+    .works { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 14px; margin-block-start: 26px; } .works img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; } .works figcaption { padding-block-start: 10px; line-height: 1.5; } .works .link { display: flex; font-size: 15px; text-align: start; } .works .wide { grid-column: 1 / -1; } .works .wide img { aspect-ratio: 5 / 4; }
+    @media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--act); } }
+    @media (min-width: 900px) {
+      :root { --gut: 40px; --gap: 140px; } .logo { font-size: 30px; } .hero .wrap { display: grid; grid-template-columns: 1.15fr .8fr .62fr; gap: 28px; align-items: end; } .hero-copy { padding-block-end: 50px; } .hero h1 { margin-inline-end: 10px; } .shot { margin: 0; } .shot img { aspect-ratio: auto; height: min(560px, 68vh); } .shot.two { display: block; } .shot.two img { height: min(400px, 48vh); }
+      .draw { grid-template-columns: 1fr 1.08fr; gap: 72px; } .sheet { padding: 22px 22px 24px; } .sheet dl { padding: 0; } .works { grid-template-columns: repeat(4, 1fr); gap: 40px 18px; } .works .wide { grid-column: span 2; } .works .wide img { aspect-ratio: auto; height: 100%; } .works .wide { display: flex; flex-direction: column; } .works .wide img { flex: 1; min-height: 0; height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#main" data-i18n="brand">راز</a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#draw" data-i18n="nav.draw"></a><a href="#works" data-i18n="nav.works"></a><a href="#ask" data-i18n="nav.ask"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><a class="logo" href="#main" data-i18n="brand">راز</a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#draw" data-i18n="nav.draw"></a><a href="#works" data-i18n="nav.works"></a><a href="#ask" data-i18n="nav.ask"></a>
+    <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+  </div>
+  <main id="main">
+<section class="hero"><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p>
+        <div class="cta"><a class="btn btn-primary" href="#draw" data-i18n="hero.go"></a><button type="button" class="link" data-book data-i18n="hero.link"></button></div></div>
+      <figure class="shot"><img src="assets/img/wood.jpg" width="640" height="853" fetchpriority="high" data-i18n-attr="alt:i.wood" alt=""><figcaption class="dim" data-i18n="hero.dim"></figcaption></figure>
+      <figure class="shot two"><img src="assets/img/teal.jpg" width="640" height="853" data-i18n-attr="alt:i.teal" alt=""><figcaption class="dim" data-i18n="hero.dim2"></figcaption></figure>
+    </div></section>
+    <section class="sec" id="draw"><div class="wrap">
+      <h2 data-i18n="draw.h"></h2><p class="lead" data-i18n="draw.p"></p>
+      <div class="draw">
+        <div class="ctl">
+          <div class="size"><label for="w"><span data-i18n="draw.w"></span><output id="wo" for="w"></output></label><input class="range" id="w" type="range" min="3" max="12" step="0.5" value="5"></div>
+          <div class="size"><label for="l"><span data-i18n="draw.l"></span><output id="lo" for="l"></output></label><input class="range" id="l" type="range" min="3" max="12" step="0.5" value="6"></div>
+          <div id="sets" style="display:grid;gap:24px"></div>
+        </div>
+        <div class="sheet"><div id="plan"></div><dl aria-live="polite" id="nums"></dl><button type="button" class="btn btn-primary" data-book data-from="plan" data-i18n="draw.book"></button><p class="hint" data-i18n="draw.hint"></p></div>
+      </div>
+    </div></section>
+    <section class="sec" id="works"><div class="wrap">
+      <h2 data-i18n="works.h"></h2><p class="lead" data-i18n="works.p"></p>
+      <div class="works" id="grid"></div>
+      <p style="margin-block-start:26px"><a class="link" href="https://www.instagram.com/raaz_furniture/" target="_blank" rel="noopener" data-i18n="works.ig"></a></p>
+    </div></section>
+    <section class="sec" id="ask"><div class="wrap ask">
+      <div><h2 data-i18n="ask.h"></h2><p class="lead" data-i18n="ask.p"></p></div>
+      <div class="rows">
+        <a href="tel:+966559209664"><span data-i18n="ask.tel"></span><b><bdi dir="ltr">055 920 9664</bdi></b></a>
+        <a href="https://wa.me/966559209664" data-wa="wa.msg" target="_blank" rel="noopener"><span data-i18n="ask.wa"></span><b><bdi dir="ltr">055 920 9664</bdi></b></a>
+        <p><span data-i18n="ask.city"></span><b data-i18n="ask.cityV"></b></p>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/raaz_furniture/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-book id="barbtn"></button></div>
+
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+    const both = (ar, en) => (LG() === 'ar' ? ar : en);
+    /* Arabic counted nouns: 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), whole hundreds (genitive singular) */
+    const count = (n, one, two, few, many, hundred) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : n.toLocaleString('en-US') + ' ' + (r === 0 ? hundred : r <= 2 ? hundred : r <= 10 ? few : many); };
+    /* Words shared by every page state; each site adds its own below */
+    const WORDS = {
+      ar: { 'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.prevM': 'الشهر السابق', 'bk.nextM': 'الشهر التالي', 'bk.qname': 'الاسم', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.cal': 'إضافة إلى التقويم' },
+      en: { 'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.prevM': 'Previous month', 'bk.nextM': 'Next month', 'bk.qname': 'Name', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.cal': 'Add to calendar' }
+    };
+    const WHATSAPP = '966559209664';
+    const I18N = {
+      ar: Object.assign({}, WORDS.ar, {
+        'meta.title': 'راز لتفصيل الكنب والمجالس في الرياض | ارسم مجلسك', 'meta.description': 'تفصيل كنب ومجالس وستائر وطاولات حسب الطلب في الرياض. أدخل مقاس غرفتك وشاهد مخطط المجلس ثم اطلب عرض السعر.', 'brand': 'راز',
+        'nav.draw': 'ارسم مجلسك', 'nav.works': 'أعمالنا', 'nav.ask': 'التواصل', 'cta.book': 'اطلب عرض سعر', 'mine.open': 'طلباتي',
+        'hero.h': 'كنب ومجالس تُفصَّل على مقاس غرفتك', 'hero.p': 'راز لتفصيل الكنب في الرياض: مجالس حديثة وكلاسيكية ومغربية وجلسات أرضية، مع الستائر والطاولات والتنجيد، كلها حسب الطلب.', 'hero.go': 'ارسم مجلسك', 'hero.link': 'اطلب عرض سعر', 'hero.dim': 'من الجدار إلى الجدار', 'hero.dim2': 'بالقماش الذي تختاره',
+        'draw.h': 'ارسم مجلسك بمقاساته', 'draw.p': 'حرّك المقاسات واختر الشكل والطراز واللون، ثم أرسل المخطط مع طلب السعر.', 'draw.w': 'عرض الغرفة', 'draw.l': 'طول الغرفة', 'draw.shape': 'توزيع الجلسة', 'draw.style': 'الطراز', 'draw.colour': 'اللون', 'draw.run': 'طول الكنب', 'draw.seats': 'يتسع لنحو', 'draw.book': 'اطلب سعر هذا المجلس', 'draw.hint': 'مخطط تقريبي يساعد على التسعير، بعمق 90 سم للكنب و70 سم للجلسة الأرضية. تُعتمد المقاسات النهائية مع راز قبل التفصيل.', 'draw.alt': 'مخطط المجلس من الأعلى',
+        'works.h': 'من أعمال راز', 'works.p': 'صور من حساب راز على إنستغرام. اختر ما يعجبك لينتقل طرازه ولونه إلى مخططك.', 'works.ig': 'المزيد على إنستغرام', 'works.use': 'ابدأ من هذا التصميم', 'works.like': 'اطلب مثلها',
+        'i.wood': 'مجلس طويل بكنب عاجي ومساند بنية وطاولات جانبية خشبية', 'i.teal': 'كنب أزرق مخضر بإطار خشبي داكن على سجادة مزخرفة',
+        'ask.h': 'لديك صورة أو فكرة؟', 'ask.p': 'أرسل الصورة ومقاس المكان عبر واتساب، أو اتصل مباشرة.', 'ask.tel': 'الهاتف', 'ask.wa': 'سؤال عبر واتساب', 'ask.city': 'المدينة', 'ask.cityV': 'الرياض', 'wa.msg': 'السلام عليكم، لدي سؤال عن تفصيل الكنب والمجالس.',
+        'bk.title': 'طلب عرض سعر', 'bk.steps': 'خطوات الطلب', 'bk.s1': 'المطلوب', 'bk.s2': 'المكان', 'bk.s3': 'الاتصال', 'bk.s4': 'بياناتك', 'bk.q1': 'ماذا تريد أن نفصّل لك؟', 'bk.multi': 'يمكنك اختيار أكثر من بند.', 'bk.plan': 'مخطط مجلسك', 'bk.redo': 'لتغيير المخطط، أغلق النافذة وعدّله في قسم «ارسم مجلسك».', 'bk.q2': 'في أي جهة من الرياض؟', 'bk.qday': 'في أي يوم نتصل بك؟', 'bk.qtime': 'في أي ساعة؟', 'bk.phone': 'رقم الجوال', 'bk.note': 'تفاصيل أخرى (اختياري)', 'bk.notePh': 'مثلًا: مقاس الستارة، أو عدد كراسي الطعام',
+        'bk.summary': 'ملخص الطلب', 'bk.send': 'تأكيد الطلب', 'bk.demo': 'هذا نموذج تجريبي: يُحفظ الطلب على جهازك فقط، ولا يصل إلى راز قبل إطلاق الموقع رسميًا.', 'bk.sample': 'أوقات الاتصال أمثلة، إلى أن يؤكد راز أوقات العمل.',
+        'bk.err1': 'اختر بندًا واحدًا على الأقل.', 'bk.err2': 'اختر المكان.', 'bk.errDay': 'اختر اليوم والساعة.', 'bk.errTime': 'اختر الساعة.', 'bk.errName': 'اكتب اسمك.', 'bk.errPhone': 'اكتب رقم جوال سعوديًا صحيحًا يبدأ بـ 05.',
+        'bk.doneT': 'حُفظ طلبك', 'bk.mineT': 'طلباتك لدى راز', 'bk.keep': 'الإبقاء على الطلب', 'bk.ref': 'رقم الطلب', 'bk.change': 'تغيير موعد الاتصال', 'bk.cancel': 'إلغاء الطلب', 'bk.sure': 'اضغط مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الطلب'
+      }),
+      en: Object.assign({}, WORDS.en, {
+        'meta.title': 'Raaz, made-to-order sofas in Riyadh | Draw your majlis', 'meta.description': 'Sofas, majlis seating, curtains and tables made to order in Riyadh. Enter your room size, see the plan and ask for a price.', 'brand': 'Raaz',
+        'nav.draw': 'Draw your majlis', 'nav.works': 'Our work', 'nav.ask': 'Contact', 'cta.book': 'Ask for a price', 'mine.open': 'My requests',
+        'hero.h': 'Sofas and majlis seating made to fit your room', 'hero.p': 'Raaz makes sofas to order in Riyadh: modern, classic, Moroccan and floor seating, along with curtains, tables and upholstery.', 'hero.go': 'Draw your majlis', 'hero.link': 'Ask for a price', 'hero.dim': 'Wall to wall', 'hero.dim2': 'In the fabric you choose',
+        'draw.h': 'Draw your majlis to size', 'draw.p': 'Set the room, pick a layout, a style and a colour, then send the plan with your price request.', 'draw.w': 'Room width', 'draw.l': 'Room length', 'draw.shape': 'Layout', 'draw.style': 'Style', 'draw.colour': 'Colour', 'draw.run': 'Sofa length', 'draw.seats': 'Seats about', 'draw.book': 'Price this majlis', 'draw.hint': 'An approximate plan to help with pricing, drawn 90 cm deep for sofas and 70 cm for floor seating. Raaz confirms the final measurements before making anything.', 'draw.alt': 'Your majlis seen from above',
+        'works.h': 'Raaz’s work', 'works.p': 'Photos from Raaz’s Instagram. Pick one you like and its style and colour move to your plan.', 'works.ig': 'More on Instagram', 'works.use': 'Start from this one', 'works.like': 'Ask for the same',
+        'i.wood': 'A long majlis with ivory sofas, brown armrests and wooden side tables', 'i.teal': 'Blue-green sofas in dark wooden frames on a patterned carpet',
+        'ask.h': 'Have a photo or an idea?', 'ask.p': 'Send the photo and the size of the space on WhatsApp, or call directly.', 'ask.tel': 'Phone', 'ask.wa': 'Ask on WhatsApp', 'ask.city': 'City', 'ask.cityV': 'Riyadh', 'wa.msg': 'Hello, I have a question about a made-to-order sofa.',
+        'bk.title': 'Ask for a price', 'bk.steps': 'Request steps', 'bk.s1': 'Items', 'bk.s2': 'Place', 'bk.s3': 'Call', 'bk.s4': 'Details', 'bk.q1': 'What should we make for you?', 'bk.multi': 'You can pick more than one.', 'bk.plan': 'Your majlis plan', 'bk.redo': 'To change the plan, close this window and edit it under “Draw your majlis”.', 'bk.q2': 'Which part of Riyadh?', 'bk.qday': 'Which day should we call?', 'bk.qtime': 'What time?', 'bk.phone': 'Mobile number', 'bk.note': 'Anything else (optional)', 'bk.notePh': 'For example: curtain size, or how many dining chairs',
+        'bk.summary': 'Request summary', 'bk.send': 'Confirm request', 'bk.demo': 'This is a concept: the request is saved on your device only and does not reach Raaz until the site goes live.', 'bk.sample': 'Call times are samples until Raaz confirms its working hours.',
+        'bk.err1': 'Pick at least one item.', 'bk.err2': 'Choose the place.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid Saudi mobile number starting with 05.',
+        'bk.doneT': 'Your request is saved', 'bk.mineT': 'Your Raaz requests', 'bk.keep': 'Keep it', 'bk.ref': 'Request number', 'bk.change': 'Change the call time', 'bk.cancel': 'Cancel request', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Request cancelled'
+      })
+    };
+    const people = (n) => both(count(n, 'شخص واحد', 'شخصين', 'أشخاص', 'شخصًا', 'شخص'), n + ' people');
+    const metres = (n) => '<bdi>' + n + '</bdi> ' + both('م', 'm');
+    const OPT = {
+      shape: [['u', 'على ثلاثة جدران', 'Three walls'], ['l', 'زاوية', 'Corner'], ['f', 'جلستان متقابلتان', 'Facing pair'], ['one', 'جدار واحد', 'One wall']],
+      style: [['modern', 'حديث', 'Modern'], ['classic', 'كلاسيكي', 'Classic'], ['moroccan', 'مغربي', 'Moroccan'], ['floor', 'جلسة أرضية', 'Floor seating']],
+      colour: [['ivory', 'عاجي', 'Ivory', '#E4DAC6'], ['grey', 'رمادي', 'Grey', '#A3A39D'], ['brown', 'بني', 'Brown', '#7A5642'], ['teal', 'أزرق مخضر', 'Blue-green', '#446A7B'], ['navy', 'كحلي', 'Navy', '#24357C']]
+    };
+    const name = (k, id) => { const o = OPT[k].find((x) => x[0] === id); return both(o[1], o[2]); };
+    const ROOM = { w: 5, l: 6, shape: 'u', style: 'modern', colour: 'ivory' }; let touched = false;
+    /* Sofa runs in metres, clockwise: [x, y, length, side]. 60 cm stays free beside the door wall. */
+    const runs = (r) => { const d = r.style === 'floor' ? .7 : .9, side = Math.max(1, r.l - .6); return { d, list: r.shape === 'one' ? [['t', 0, r.w]] : r.shape === 'l' ? [['t', 0, r.w], ['r', d, side - d]] : r.shape === 'f' ? [['s', 0, side], ['r', 0, side]] : [['s', d, side - d], ['t', 0, r.w], ['r', d, side - d]] }; };
+    const total = (r) => Math.round(runs(r).list.reduce((t, x) => t + x[2], 0) * 10) / 10, seats = (r) => runs(r).list.reduce((t, x) => t + Math.floor(x[2] / .65), 0);
+    const planText = (r) => metres(r.w) + ' × ' + metres(r.l) + both('، ', ', ') + name('shape', r.shape) + both('، ', ', ') + name('style', r.style) + both('، ', ', ') + name('colour', r.colour);
+    function planSvg(r) {
+      const M = 46, box = 400, s = (box - 2 * M) / Math.max(r.w, r.l), W = r.w * s, L = r.l * s, x0 = (box - W) / 2, y0 = 40, col = OPT.colour.find((c) => c[0] === r.colour)[3], { d, list } = runs(r), D = d * s, H = L + 78;
+      const trim = { modern: '#54392B', classic: '#54392B', moroccan: '#B48A3C', floor: 'none' }[r.style], rad = { modern: 5, classic: 9, moroccan: 1, floor: 3 }[r.style], cu = (x, y, w, h) => '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, w).toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" rx="' + Math.min(rad, w / 2, h / 2).toFixed(1) + '"'; let g = '', k = 0;
+      list.forEach(([side, from, len]) => {
+        const n = Math.max(1, Math.round(len / .8)), a = len * s, c = a / n, back = D * .27;
+        const at = (p, q, along, deep) => side === 't' ? [x0 + p, y0 + q, along, deep] : side === 's' ? [x0 + q, y0 + p, deep, along] : [x0 + W - q - deep, y0 + p, deep, along];
+        let out = cu(...at(from * s, 0, a, D)) + ' fill="' + col + '" stroke="' + (trim === 'none' ? '#7d7a72' : trim) + '" stroke-width="' + (r.style === 'floor' ? 1 : r.style === 'modern' ? 1.6 : 3) + '"/>' + cu(...at(from * s, 0, a, back)) + ' fill="rgba(0,0,0,.16)"/>';
+        for (let i = 0; i < n; i++) { out += cu(...at(from * s + i * c + 2, back + 2, c - 4, D - back - 5)) + ' fill="rgba(255,255,255,.2)" stroke="rgba(0,0,0,.24)" stroke-width=".8"/>'; if (r.style === 'floor' && i % 2) out += cu(...at(from * s + i * c - 4, back, 8, D - back - 2)) + ' fill="rgba(0,0,0,.28)"/>'; }
+        g += '<g class="seat" style="animation-delay:' + 60 * k++ + 'ms">' + out + '</g>';
+      });
+      const has = (x) => list.some((i) => i[0] === x), l = x0 + (has('s') ? D : 0) + 16, rr = x0 + W - (has('r') ? D : 0) - 16, t = y0 + (has('t') ? D : 0) + 16, b = y0 + L - 30; let rug = '';
+      if (rr - l > 24 && b - t > 24) { const tw = Math.min(60, (rr - l) * .42), th = Math.min(90, (b - t) * .42); rug = '<rect x="' + l + '" y="' + t + '" width="' + (rr - l) + '" height="' + (b - t) + '" fill="#DDD8CB" stroke="#A89C86"/><rect x="' + (l + 6) + '" y="' + (t + 6) + '" width="' + (rr - l - 12) + '" height="' + (b - t - 12) + '" fill="none" stroke="#A89C86" stroke-dasharray="2 3"/><rect x="' + ((l + rr - tw) / 2) + '" y="' + ((t + b - th) / 2) + '" width="' + tw + '" height="' + th + '" fill="#54392B"/>'; }
+      const door = Math.min(.9 * s, W * .4), dx = x0 + W / 2 - door / 2, by = y0 + L, dim = (v) => v + both(' م', ' m');
+      return '<svg viewBox="0 0 ' + box + ' ' + H.toFixed(0) + '" role="img" aria-label="' + esc(T('draw.alt')) + '" direction="ltr">' + rug + g + '<path d="M' + dx + ' ' + by + 'H' + x0 + 'V' + y0 + 'H' + (x0 + W) + 'V' + by + 'H' + (dx + door) + '" fill="none" stroke="#23272A" stroke-width="5"/><path d="M' + dx + ' ' + by + 'v-' + door + 'a' + door + ' ' + door + ' 0 0 1 ' + door + ' ' + door + '" fill="none" stroke="#8F958F"/>' +
+        '<path d="M' + x0 + ' 22v-10m0 5H' + (x0 + W) + 'm0 -5v10" fill="none" stroke="#54392B"/><rect x="' + (box / 2 - 28) + '" y="6" width="56" height="20" fill="#F9FAF7"/><text x="' + box / 2 + '" y="21" text-anchor="middle">' + dim(r.w) + '</text>' +
+        '<path d="M' + (x0 + W + 14) + ' ' + y0 + 'h10m-5 0V' + by + 'm-5 0h10" fill="none" stroke="#54392B"/><g transform="translate(' + (x0 + W + 19) + ' ' + (y0 + L / 2) + ') rotate(90)"><rect x="-28" y="-10" width="56" height="20" fill="#F9FAF7"/><text y="5" text-anchor="middle">' + dim(r.l) + '</text></g></svg>';
+    }
+
+    /* ---------- DRAW YOUR MAJLIS ---------- */
+    const WORK = [
+      ['teal', { style: 'classic', colour: 'teal', shape: 'l' }, 'كنب بإطار خشبي', 'Wood-framed sofas'], ['salon', { style: 'modern', colour: 'ivory', shape: 'f' }, 'صالة بكنب عاجي وإطار داكن', 'Ivory sofas with a dark frame'], ['moroccan', { style: 'moroccan', colour: 'navy', shape: 'one' }, 'مجلس مغربي كحلي وذهبي', 'Navy and gold Moroccan majlis'],
+      ['red', { style: 'floor', colour: 'ivory', shape: 'l' }, 'جلسة أرضية بمساند', 'Floor seating with armrests'], ['floor', { style: 'modern', colour: 'grey', shape: 'l' }, 'مجلس بمساند صغيرة', 'Majlis with small cushions'], ['white', 'majlis', 'كرسيان منجّدان بحافة سوداء', 'Upholstered armchairs, black trim'], ['drape', 'curtains', 'ستائر بطول الجدار', 'Full-height curtains'], ['dining', 'chairs', 'كراسي طعام منجّدة', 'Upholstered dining chairs']
+    ];
+    (function () {
+      const $ = (id) => document.getElementById(id), w = $('w'), l = $('l'), sets = $('sets');
+      const draw = () => {
+        const had = document.activeElement && document.activeElement.dataset.k && [document.activeElement.dataset.k, document.activeElement.dataset.v]; w.value = ROOM.w; l.value = ROOM.l; $('wo').innerHTML = metres(ROOM.w); $('lo').innerHTML = metres(ROOM.l); w.setAttribute('aria-valuetext', ROOM.w + both(' متر', ' metres')); l.setAttribute('aria-valuetext', ROOM.l + both(' متر', ' metres'));
+        sets.innerHTML = ['shape', 'style', 'colour'].map((k) => '<fieldset class="set"><legend>' + T('draw.' + k) + '</legend><div class="chips">' + OPT[k].map((o) => '<button type="button" class="chip" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (ROOM[k] === o[0]) + '">' + (o[3] ? '<i style="background:' + o[3] + '"></i>' : '') + both(o[1], o[2]) + '</button>').join('') + '</div></fieldset>').join('');
+        if (had) sets.querySelector('[data-k="' + had[0] + '"][data-v="' + had[1] + '"]')?.focus({ preventScroll: true });
+        $('plan').innerHTML = planSvg(ROOM); $('nums').innerHTML = '<div><dt>' + T('draw.run') + '</dt><dd>' + metres(total(ROOM)) + '</dd></div><div><dt>' + T('draw.seats') + '</dt><dd>' + people(seats(ROOM)) + '</dd></div>'; $('barbtn').textContent = touched ? T('draw.book') : T('cta.book');
+      };
+      const grid = () => { $('grid').innerHTML = WORK.map(([f, use, ar, en]) => { const alt = both(ar, en), wide = f === 'moroccan' || f === 'dining'; return '<figure' + (wide ? ' class="wide"' : '') + '><img src="assets/img/' + f + '.jpg" width="' + (wide ? 900 : 640) + '" height="' + (f === 'moroccan' ? 840 : f === 'dining' ? 833 : 853) + '" loading="lazy" alt="' + esc(alt) + '"><figcaption>' + alt + (typeof use === 'string' ? '<button type="button" class="link" data-book data-need="' + use + '" aria-label="' + esc(T('works.like') + ': ' + alt) + '">' + T('works.like') + '</button>' : '<a class="link" href="#draw" data-use="' + f + '" aria-label="' + esc(T('works.use') + ': ' + alt) + '">' + T('works.use') + '</a>') + '</figcaption></figure>'; }).join(''); };
+      w.addEventListener('input', () => { ROOM.w = +w.value; touched = true; draw(); }); l.addEventListener('input', () => { ROOM.l = +l.value; touched = true; draw(); });
+      sets.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { ROOM[b.dataset.k] = b.dataset.v; touched = true; draw(); } });
+      $('grid').addEventListener('click', (e) => { const a = e.target.closest('[data-use]'); if (a) { Object.assign(ROOM, WORK.find((x) => x[0] === a.dataset.use)[1]); touched = true; draw(); } });
+      document.addEventListener('langchange', () => { draw(); grid(); }); document.addEventListener('room', draw);
+    })();
+
+    const NEEDS = [['majlis', 'كنب أو مجلس', 'Sofas or a majlis'], ['curtains', 'ستائر', 'Curtains'], ['upholstery', 'تنجيد', 'Re-upholstery'], ['tables', 'طاولات', 'Tables'], ['chairs', 'كراسي طعام', 'Dining chairs'], ['bed', 'سرير', 'A bed']];
+    const PLACES = [['n', 'شمال الرياض', 'North'], ['e', 'شرق الرياض', 'East'], ['w', 'غرب الرياض', 'West'], ['s', 'جنوب الرياض', 'South'], ['c', 'وسط الرياض', 'Central'], ['o', 'خارج الرياض', 'Outside Riyadh']];
+    const pickName = (list, id) => { const p = list.find((x) => x[0] === id); return p ? both(p[1], p[2]) : ''; }, joined = (k) => k.needs.map((id) => pickName(NEEDS, id)).join(both('، ', ', '));
+    const BK = {
+      key: 'raaz-request', prefix: 'RZ', name: 'Raaz Furniture', utc: 3, reach: 45,
+      phone: { re: /^05\d{8}$/, norm: (d) => d.replace(/^(00)?9660?(?=5)/, '0'), hint: '05xxxxxxxx', test: '0501234567' },
+      blank: () => ({ needs: [], place: null, room: null }), enter: (S, b) => { if (b.dataset.need) { S.needs = [b.dataset.need]; S.room = null; } else if (b.dataset.from === 'plan' || touched) { S.needs = S.needs.includes('majlis') ? S.needs : S.needs.concat('majlis'); S.room = Object.assign({}, ROOM); } }, saved: () => { touched = false; document.dispatchEvent(new Event('room')); },
+      open: () => true, slots: () => [10, 11, 12, 13, 16, 17, 18, 19, 20, 21], minutes: () => 30, title: joined, place: (k) => pickName(PLACES, k.place),
+      steps: [
+        { id: 'needs', key: 'bk.s1', ok: (S) => S.needs.length > 0, err: () => 'bk.err1',
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q1') + '<p class="hint">' + T('bk.multi') + '</p><div class="opts">' + NEEDS.map((n) => H.opt('bk-need', n[0], S.needs.includes(n[0]), both(n[1], n[2]), '', 'checkbox')).join('') + '</div></fieldset>' + (S.room && S.needs.includes('majlis') ? '<div><p class="bk-gh">' + T('bk.plan') + '</p><p>' + planText(S.room) + '</p><p class="hint">' + T('bk.redo') + '</p></div>' : ''),
+          change: (t, S, box) => { S.needs = [...box.querySelectorAll('input[name="bk-need"]:checked')].map((i) => i.value); return true; },
+          sum: (k) => joined(k) + (k.room && k.needs.includes('majlis') ? '<span class="bk-line"><small>' + planText(k.room) + '</small></span><span class="bk-line"><small>' + T('draw.run') + ': ' + metres(total(k.room)) + '</small></span>' : '') },
+        { id: 'place', key: 'bk.s2', ok: (S) => !!S.place, err: () => 'bk.err2', html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q2') + '<div class="opts">' + PLACES.map((p) => H.opt('bk-place', p[0], S.place === p[0], both(p[1], p[2]))).join('') + '</div></fieldset>', change: (t, S) => { S.place = t.value; return false; }, sum: (k) => pickName(PLACES, k.place) },
+        { id: 'time', key: 'bk.s3' }, { id: 'you', key: 'bk.s4' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d) && slots(iso(d)).length > 0;
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : plus(base, BK.lead || 0)), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q('bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : plus(today(), BK.lead || 0)); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
